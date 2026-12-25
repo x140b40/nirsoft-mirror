@@ -4,7 +4,7 @@
 抓取内容：
   1) utils/<tool>.zip      全部 291 个官方工具包（清单来自 tools.csv）
   2) pad/<tool>.xml        官方版本 XML（权威版本号）
-  3) lang/<tool>_lng.ini   从各工具页 HTML 发现的官方语言文件（含中文）
+  3) lang/<tool>_lng.ini   官方最新中文语言文件（工具页 trans/<id>_schinese*.zip 解出）
   4) index.html            首页 + utils.html 工具总览页
 用法（Actions 内）：python3 fetch.py
 """
@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 nirsoft-mirror"
@@ -36,45 +37,75 @@ def main():
     tools = list(csv.DictReader(open("tools.csv", encoding="utf-8-sig")))
     ok = fail = 0
 
-    # 1+2) 官方 zip + 版本 XML；zip 内解出 *_lng.ini（官方最新中文语言文件在包内）
-    import zipfile
+    # 1+2) 官方 zip + 版本 XML
     for t in tools:
         tid = t["id"]
+        zurl = t["zip_url"]
+        if not zurl.startswith("http"):
+            zurl = "https://www.nirsoft.net/" + zurl.lstrip("/")
         zf = os.path.join("utils", tid + ".zip")
-        good, size = curl(t["zip_url"], zf)
+        good, size = curl(zurl, zf)
         if not good:
             fail += 1
-            print("ZIP FAIL", t["zip_url"], flush=True)
+            print("ZIP FAIL", zurl, flush=True)
         else:
             ok += 1
-            try:
-                with zipfile.ZipFile(zf) as z:
-                    for n in z.namelist():
-                        if n.lower().endswith("_lng.ini"):
-                            with open(os.path.join("lang", os.path.basename(n)), "wb") as fh:
-                                fh.write(z.read(n))
-            except Exception as e:
-                print("LNG EXTRACT FAIL", tid, repr(e)[:80], flush=True)
         curl(t["checkver_url"], os.path.join("pad", tid + ".xml"))
 
-    # 3) 语言文件：工具页 HTML 里形如 xxx_lng.ini 的链接
+    # 3) 语言文件：工具页 trans/<id>_schinese*.zip（官方最新中文；简体优先，繁体兜底）
     lng_seen = set()
     for t in tools:
-        good, html = curl(t["homepage"])
+        tid = t["id"]
+        home = t.get("homepage") or ""
+        if not home.startswith("http"):
+            continue
+        good, html = curl(home)
         if not good:
             continue
-        for m in re.finditer(r'href="([^"]*_lng\.ini)"', html.decode("utf-8", "replace")):
-            u = m.group(1)
-            if u.startswith("//"):
-                u = "https:" + u
-            elif u.startswith("/"):
-                u = "https://www.nirsoft.net" + u
-            name = u.rsplit("/", 1)[-1]
-            if name in lng_seen:
-                continue
-            lng_seen.add(name)
-            good2, size = curl(u, os.path.join("lang", name))
-            print("LNG", name, good2, size, flush=True)
+        txt = html.decode("utf-8", "replace")
+        tr = re.findall(r'href="([^"]*trans/%s_\w+\.zip)"' % re.escape(tid), txt)
+
+        def langkey(u):
+            b = u.rsplit("/", 1)[-1]
+            s = b[len(tid) + 1:-4]
+            if s == "schinese":
+                return 0
+            if s.startswith("schinese"):
+                return 1
+            if s.startswith("tchinese"):
+                return 2
+            return 9
+
+        tr = [u for u in tr if langkey(u) < 9]
+        if not tr:
+            continue
+        u = sorted(tr, key=langkey)[0]
+        if u.startswith("//"):
+            u = "https:" + u
+        elif u.startswith("/"):
+            u = "https://www.nirsoft.net" + u
+        name = "%s_lng.ini" % tid
+        tmpz = os.path.join("lang", "_t.zip")
+        good2, size = curl(u, tmpz)
+        if not good2:
+            print("LNG ZIP FAIL", u, flush=True)
+            continue
+        try:
+            with zipfile.ZipFile(tmpz) as zf:
+                inis = [n for n in zf.namelist() if n.lower().endswith(".ini")]
+                pri = [n for n in inis if n.lower().endswith("_lng.ini")] or inis
+                if pri:
+                    with open(os.path.join("lang", name), "wb") as fh:
+                        fh.write(zf.read(pri[0]))
+                    lng_seen.add(tid)
+        except Exception as e:
+            print("LNG EXTRACT FAIL", tid, repr(e)[:80], flush=True)
+        finally:
+            try:
+                os.remove(tmpz)
+            except OSError:
+                pass
+        print("LNG", tid, good2, size, flush=True)
 
     # 4) 首页 / 总览页快照
     for u, n in (("https://www.nirsoft.net/", "index.html"),
