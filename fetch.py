@@ -6,6 +6,7 @@
   2) pad/<tool>.xml        官方版本 XML（权威版本号）
   3) lang/<tool>_lng.ini   官方最新中文语言文件（工具页 trans/<id>_schinese*.zip 解出）
   4) index.html            首页 + utils.html 工具总览页
+  5) pw/<tool>.txt         加密 zip 口令（工具页 "Zip File Password"，仅加密工具有）
 用法（Actions 内）：python3 fetch.py
 """
 import csv
@@ -34,7 +35,7 @@ def curl(url, out=None, timeout=120, referer=None):
 
 def main():
     os.chdir(ROOT)
-    for d in ("utils", "pad", "lang", "site"):
+    for d in ("utils", "pad", "lang", "site", "pw"):
         os.makedirs(d, exist_ok=True)
     tools = list(csv.DictReader(open("tools.csv", encoding="utf-8-sig")))
     ok = fail = 0
@@ -68,6 +69,14 @@ def main():
         if not good:
             continue
         txt = html.decode("utf-8", "replace")
+        m = re.search(r"Zip File Password.{0,300}?copyTextToClipboard\('([^']+)'\)",
+                      txt, re.S)
+        if not m:
+            m = re.search(r"Zip File Password:\s*<span[^>]*>([^<]+)</span>", txt, re.S)
+        if m:
+            with open(os.path.join("pw", tid + ".txt"), "w",
+                      encoding="utf-8") as fh:
+                fh.write(m.group(1).strip())
         tr = re.findall(r'href="([^"]*trans/%s_\w+\.zip)"' % re.escape(tid), txt)
 
         def langkey(u):
