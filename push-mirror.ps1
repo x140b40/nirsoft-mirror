@@ -31,7 +31,7 @@ if (-not $repos) {
         -Body (@{ name = 'nirsoft-mirror'; auto_init = $false; has_pages = $true } | ConvertTo-Json) | Out-Null
     "repo created"
 }
-git remote remove origin -ErrorAction SilentlyContinue | Out-Null
-git remote add origin "https://github.com/$user/nirsoft-mirror.git"
-git push -u origin main
+git remote remove origin 2>$null | Out-Null
+git remote add origin "https://${user}:$tok@github.com/$user/nirsoft-mirror.git"
+git push -u origin main 2>&1 | Select-Object -Last 4
 "https://github.com/$user/nirsoft-mirror  (Actions: mirror-nirsoft)"
