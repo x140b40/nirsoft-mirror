@@ -9,7 +9,6 @@ on:
 permissions:
   contents: write
   pages: write
-  administration: write
   id-token: write
 
 jobs:
@@ -28,6 +27,16 @@ jobs:
             git commit -m "mirror: $(date -u +%FT%TZ)"
             git push
           }
+      - name: Enable Pages site (build_type=actions, idempotent)
+        run: |
+          code=$(curl -s -o /tmp/pages.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/$GITHUB_REPOSITORY/pages \
+            -d '{"build_type":"actions"}' || true)
+          echo "POST /pages -> $code"
+          cat /tmp/pages.json 2>/dev/null; echo
+
       - name: Upload Pages artifact
         if: success()
         uses: actions/upload-pages-artifact@v3
@@ -36,4 +45,3 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
-# retrigger-pages-fix
