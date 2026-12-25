@@ -1,0 +1,22 @@
+name: debug-zip-urls
+on: workflow_dispatch
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe zip urls
+        run: |
+          for u in \
+            https://www.nirsoft.net/toolsdownload/mailpv.zip \
+            https://www.nirsoft.net/utils/mailpv.zip \
+            https://www.nirsoft.net/packages/brtools.zip \
+            https://www.nirsoft.net/pocket_pc/pocketasterisk.zip \
+            https://www.nirsoft.net/pocket_pc/pocket_asterisk.zip \
+            https://www.nirsoft.net/protected_downloads/passreccommandline.zip ; do
+            echo "== $u"
+            curl -sSL -m 60 -D - -o /tmp/b.bin -A nirsoft-mirror "$u" | grep -iE '^HTTP/|^content-(type|length)'
+            head -c 16 /tmp/b.bin | xxd | head -1
+            echo "-- with referer"
+            curl -sSL -m 60 -D - -o /tmp/c.bin -A nirsoft-mirror -e "https://www.nirsoft.net/utils/mailpv.html" "$u" | grep -iE '^HTTP/|^content-(type|length)'
+            head -c 16 /tmp/c.bin | xxd | head -1
+          done

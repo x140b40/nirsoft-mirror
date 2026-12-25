@@ -19,9 +19,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 nirsoft-mirror"
 
 
-def curl(url, out=None, timeout=120):
+def curl(url, out=None, timeout=120, referer=None):
     cmd = ["curl", "-fsSL", "--retry", "3", "--retry-delay", "2",
            "-m", str(timeout), "-A", UA, url]
+    if referer:
+        cmd[1:1] = ["-e", referer]
     if out:
         cmd[1:1] = ["-o", out]
         r = subprocess.run(cmd, capture_output=True)
@@ -44,7 +46,10 @@ def main():
         if not zurl.startswith("http"):
             zurl = "https://www.nirsoft.net/" + zurl.lstrip("/")
         zf = os.path.join("utils", tid + ".zip")
-        good, size = curl(zurl, zf)
+        home = t.get("homepage") or ""
+        if not home.startswith("http"):
+            home = "https://www.nirsoft.net/"
+        good, size = curl(zurl, zf, referer=home)
         if not good:
             fail += 1
             print("ZIP FAIL", zurl, flush=True)
@@ -84,9 +89,11 @@ def main():
             u = "https:" + u
         elif u.startswith("/"):
             u = "https://www.nirsoft.net" + u
+        elif not u.startswith("http"):
+            u = home.rsplit("/", 1)[0] + "/" + u
         name = "%s_lng.ini" % tid
         tmpz = os.path.join("lang", "_t.zip")
-        good2, size = curl(u, tmpz)
+        good2, size = curl(u, tmpz, referer=home)
         if not good2:
             print("LNG ZIP FAIL", u, flush=True)
             continue
