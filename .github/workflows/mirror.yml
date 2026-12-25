@@ -29,13 +29,14 @@ jobs:
           }
       - name: Enable Pages site (build_type=actions, idempotent)
         run: |
-          code=$(curl -s -o /tmp/pages.json -w '%{http_code}' -X POST \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/$GITHUB_REPOSITORY/pages \
-            -d '{"build_type":"actions"}' || true)
-          echo "POST /pages -> $code"
-          cat /tmp/pages.json 2>/dev/null; echo
+          echo "GITHUB_TOKEN len: ${#GITHUB_TOKEN}"
+          gh api repos/$GITHUB_REPOSITORY/pages > /tmp/p.json 2>/tmp/p.err || echo "GET pages failed: $(head -c 200 /tmp/p.err)"
+          if [ -s /tmp/p.json ]; then
+            echo "site exists: $(head -c 200 /tmp/p.json)"
+          else
+            gh api repos/$GITHUB_REPOSITORY/pages -X POST -f build_type=actions > /tmp/p2.json 2>/tmp/p2.err || echo "POST pages failed: $(head -c 200 /tmp/p2.err)"
+            head -c 300 /tmp/p2.json 2>/dev/null; echo
+          fi
 
       - name: Upload Pages artifact
         if: success()
