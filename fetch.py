@@ -123,9 +123,9 @@ def main():
                 pass
         print("LNG", tid, good2, size, flush=True)
 
-    # 4) 首页 / 总览页快照
+    # 4) 首页 / 总览页快照（总览页真实路径 = /utils/index.html，/utils.html 为 404）
     for u, n in (("https://www.nirsoft.net/", "index.html"),
-                 ("https://www.nirsoft.net/utils.html", "utils.html")):
+                 ("https://www.nirsoft.net/utils/index.html", "utils_index.html")):
         curl(u, os.path.join("site", n))
 
     print("zips ok=%d fail=%d lng=%d" % (ok, fail, len(lng_seen)), flush=True)
