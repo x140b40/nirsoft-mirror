@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+<XML_DIZ_INFO>
+	<MASTER_PAD_VERSION_INFO>
+		<MASTER_PAD_VERSION>3.10</MASTER_PAD_VERSION>
+		<MASTER_PAD_EDITOR>PADGen 3.1.0.41 http://www.padgen.org</MASTER_PAD_EDITOR>
+		<MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products. To find out more go to http://www.asp-shareware.org/pad</MASTER_PAD_INFO>
+	</MASTER_PAD_VERSION_INFO>
+	<Company_Info>
+		<Company_Name>NirSoft Freeware</Company_Name>
+		<Address_1>-</Address_1>
+		<Address_2>-</Address_2>
+		<City_Town>-</City_Town>
+		<State_Province>-</State_Province>
+		<Zip_Postal_Code />
+		<Country>-</Country>
+		<Company_WebSite_URL>https://www.nirsoft.net</Company_WebSite_URL>
+		<Contact_Info>
+			<Author_First_Name>Nir</Author_First_Name>
+			<Author_Last_Name>Sofer</Author_Last_Name>
+			<Author_Email>nirsofer@yahoo.com</Author_Email>
+			<Contact_First_Name>Nir</Contact_First_Name>
+			<Contact_Last_Name>Sofer</Contact_Last_Name>
+			<Contact_Email>nirsofer@yahoo.com</Contact_Email>
+		</Contact_Info>
+		<Support_Info>
+			<Sales_Email>nirsofer@yahoo.com</Sales_Email>
+			<Support_Email>nirsofer@yahoo.com</Support_Email>
+			<General_Email>nirsofer@yahoo.com</General_Email>
+			<Sales_Phone>-</Sales_Phone>
+			<Support_Phone>-</Support_Phone>
+			<General_Phone>-</General_Phone>
+			<Fax_Phone>-</Fax_Phone>
+		</Support_Info>
+	</Company_Info>
+	<Program_Info>
+		<Program_Name>Product Key Scanner</Program_Name>
+		<Program_Version>1.03</Program_Version>
+		<Program_Release_Month>02</Program_Release_Month>
+		<Program_Release_Day>21</Program_Release_Day>
+		<Program_Release_Year>2024</Program_Release_Year>
+		<Program_Cost_Dollars />
+		<Program_Cost_Other_Code />
+		<Program_Cost_Other />
+		<Program_Type>Freeware</Program_Type>
+		<Program_Release_Status>Minor Update</Program_Release_Status>
+		<Program_Install_Support>No Install Support</Program_Install_Support>
+		<Program_OS_Support>Win7 x32,Win7 x64,WinOther,WinVista,WinVista x64,WinXP,Other</Program_OS_Support>
+		<Program_Language>English</Program_Language>
+		<Program_Change_Info />
+		<Program_Specific_Category>Utilities</Program_Specific_Category>
+		<Program_Category_Class>System Utilities::Other</Program_Category_Class>
+		<Program_System_Requirements />
+		<File_Info>
+			<File_Size_Bytes>61139</File_Size_Bytes>
+			<File_Size_K>59</File_Size_K>
+			<File_Size_MB>0.06</File_Size_MB>
+		</File_Info>
+		<Expire_Info>
+			<Has_Expire_Info>N</Has_Expire_Info>
+			<Expire_Count />
+			<Expire_Based_On>Days</Expire_Based_On>
+			<Expire_Other_Info />
+			<Expire_Month />
+			<Expire_Day />
+			<Expire_Year />
+		</Expire_Info>
+	</Program_Info>
+	<Program_Descriptions>
+		<English>
+			<Keywords>product,key,scan,scanner,find,search,Windows,Windows 10</Keywords>
+			<Char_Desc_45>Product Key Scanner for Windows</Char_Desc_45>
+			<Char_Desc_80>Find product keys stored in the Registry of Windows Operating system</Char_Desc_80>
+			<Char_Desc_250>Product Key Scanner is a tool that scans the Registry of Windows Operating system and finds the product keys of Windows and other Microsoft products. </Char_Desc_250>
+			<Char_Desc_450>Product Key Scanner is a tool that scans the Registry of Windows Operating system and finds the product keys of Windows and other Microsoft products. You can scan the Registry of your current running system, as well as you can scan the Registry from external hard drive plugged to your computer.
+When scanning the product keys of your current running system, you can also search product key stored in BIOS, and search product keys by using WMI. </Char_Desc_450>
+			<Char_Desc_2000>Product Key Scanner is a tool that scans the Registry of Windows Operating system and finds the product keys of Windows and other Microsoft products. You can scan the Registry of your current running system, as well as you can scan the Registry from external hard drive plugged to your computer.
+When scanning the product keys of your current running system, you can also search product key stored in BIOS, and search product keys by using WMI. </Char_Desc_2000>
+		</English>
+	</Program_Descriptions>
+	<Web_Info>
+		<Application_URLs>
+			<Application_Info_URL>https://www.nirsoft.net/utils/product_key_scanner.html</Application_Info_URL>
+			<Application_Order_URL />
+			<Application_Screenshot_URL>https://www.nirsoft.net/utils/productkeyscanner.png</Application_Screenshot_URL>
+			<Application_Icon_URL>https://www.nirsoft.net/utils/productkeyscanner_icon.png</Application_Icon_URL>
+			<Application_XML_File_URL>https://www.nirsoft.net/pad/productkeyscanner.xml</Application_XML_File_URL>
+		</Application_URLs>
+		<Download_URLs>
+			<Primary_Download_URL>https://www.nirsoft.net/utils/productkeyscanner.zip</Primary_Download_URL>
+			<Secondary_Download_URL />
+			<Additional_Download_URL_1 />
+			<Additional_Download_URL_2 />
+		</Download_URLs>
+	</Web_Info>
+	<Permissions>
+		<Distribution_Permissions />
+		<EULA />
+	</Permissions>
+</XML_DIZ_INFO>
